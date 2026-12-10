@@ -2,8 +2,8 @@
 directory = neovim-release
 
 source_filename = nvim-linux-x86_64.tar.gz
-source_url = https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz
-source_hash = bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12
+source_url = https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
+source_hash = c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0
 
 lead_directory_missing = true
 
