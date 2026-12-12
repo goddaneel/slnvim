@@ -5,7 +5,7 @@ set shell := ["bash", "-uc"]
 
 
 ### export
-export XMAKE_CONFIGDIR := "_workdir"
+export XMAKE_CONFIGDIR := "_work"
 
 
 
