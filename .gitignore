@@ -1,3 +1,4 @@
-subprojects/
-build/
-export/
+_buildir/
+_download/
+_install/
+_export/
