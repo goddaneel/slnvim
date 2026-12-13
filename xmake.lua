@@ -4,13 +4,65 @@ set_project("slnvim");
 
 
 
+---- function
+--- option
+local function _gf_option(_lm_option, _la_list_option)
+        --- variable
+        local _lt_return_option = {};
+
+        --- list
+        for _,_ls_value in ipairs(_la_list_option) do
+                local _ls_loop_option = _lm_option.get(_ls_value);
+
+                if _ls_loop_option == nil or _ls_loop_option == "" then
+                        os.raise(_ls_value .. " is not available");
+                end
+
+                _lt_return_option[_ls_value] = _ls_loop_option;
+        end
+
+        --- return
+        return _lt_return_option;
+end
+
+
+
+--- tool
+local function _gf_tool(_lm_tool, _lt_list_tool)
+        --- variable
+        local _lt_return_tool = {};
+
+        --- list
+        for _ls_key,_ls_value in pairs(_lt_list_tool) do
+                local _lt_loop_tool = _lm_tool(
+                        _ls_key,
+                        {
+                                program = _ls_value,
+                                version = true,
+                        }
+                );
+
+                if _lt_loop_tool == nil then
+                        os.raise(_ls_key .. " not found!");
+                end
+
+                _lt_return_tool[_ls_key] = _lt_loop_tool;
+        end
+
+        --- return
+        return _lt_return_tool;
+end
+
+
+
+
 ---- variable
 --- projectdir
 local _gs_sourcedir = os.projectdir();
 
 
 --- workdir
-local _gs_workdir = os.getenv("XMAKE_CONFIGDIR") or os.workingdir;
+local _gs_workdir = os.getenv("XMAKE_CONFIGDIR") or os.workingdir();
 
 local _gt_workdir = {
         remote = path.join(_gs_workdir, "remote");
@@ -25,21 +77,26 @@ local _gt_workdir = {
 ---- task
 --- main
 task("task_main")
-        on_run(function()
+        on_run(function ()
                 --- import
-                import("core.base.option");
                 import("core.base.task");
                 import("core.base.json");
 
 
-                --- option
-                local _lt_option = {
-                        package = option.get("package");
+                --- table
+                -- option
+                local _lt_option = _gf_option(
+                        import("core.base.option", {anonymous = true}),
+                        {"package"}
+                );
+
+                -- path
+                local _lt_path = {
+                        default = path.join(_gs_sourcedir, "Default.json"),
                 };
 
-
-                --- default
-                local _lt_default = json.loadfile("Default.json");
+                -- default
+                local _lt_default = json.loadfile(_lt_path.default);
 
 
                 --- package
@@ -66,7 +123,7 @@ task_end()
 --- remote
 -- remote
 task("task_remote")
-        on_run(function(_lt_default, _ls_target)
+        on_run(function (_lt_default, _ls_target)
                 --- import
                 import("core.base.task");
 
@@ -77,7 +134,7 @@ task("task_remote")
                                 name = _ls_target,
                                 url = _lt_default.download[_ls_target].url,
                                 hash = _lt_default.download[_ls_target].hash,
-                                file = _lt_default.download[_ls_target].file,
+                                base = _lt_default.download[_ls_target].base,
                         }
                 );
         end)
@@ -86,79 +143,50 @@ task_end()
 
 -- download
 task("task_download")
-        on_run(function()
-                --- import
-                import("core.base.option");
-                import("net.http");
+        on_run(function ()
+                --- table
+                -- option
+                local _lt_option = _gf_option(
+                        import("core.base.option", {anonymous = true}),
+                        {"name", "url", "hash", "base"}
+                );
 
+                -- tool
+                local _lt_tool = _gf_tool(
+                        import("lib.detect.find_tool", {anonymous = true}),
+                        {aria2c = "aria2c"}
+                );
 
-                --- option
-                local _lt_option = {
-                        name = option.get("name"),
-                        url = option.get("url"),
-                        hash = option.get("hash"),
-                        file = option.get("file"),
-                };
-
-                for _ls_key,_ls_value in pairs(_lt_option) do
-                        assert(
-                                _ls_value ~= "",
-                                _ls_key .. " is unavailable."
-                        );
-                end
-
-
-                --- path
-                local _ls_dirpath = path.join(_gt_workdir.remote, _lt_option.name);
-                local _ls_filepath = path.join(_ls_dirpath, _lt_option.file);
-
-                os.mkdir(_ls_dirpath);
-
-
-                --- exist
-                local _ls_return = "download";
-
-                if not os.isfile(_ls_filepath) then
-                        _ls_return = "download";
-                elseif hash.sha256(_ls_filepath) == _lt_option.hash then
-                        _ls_return = "exist";
-                elseif os.isfile(_ls_filepath) then
-                        os.rm(_ls_filepath);
-                end
+                -- path
+                local _lt_path = {
+                        dir = path.join(
+                                _gt_workdir.remote,
+                                _lt_option.name
+                        ),
+                        file = path.join(
+                                _gt_workdir.remote,
+                                _lt_option.name,
+                                _lt_option.base
+                        ),
+                }
 
 
                 --- download
-                if _ls_return == "download" then
-                        print("Downloading: " .. _lt_option.name);
+                -- mkdir
+                os.mkdir(_lt_path.dir);
 
-                        http.download(
+                -- exec
+                os.execv(
+                        _lt_tool.aria2c.program,
+                        {
+                                "--auto-file-renaming=false",
+                                "--check-integrity=true",
+                                "--checksum=" .. "sha-256=" .. _lt_option.hash,
                                 _lt_option.url,
-                                _ls_filepath,
-                                {
-                                        timeout = 30,
-                                }
-                        );
-                end
-
-
-                if not os.isfile(_ls_filepath) then
-                        _ls_return = "download";
-                elseif hash.sha256(_ls_filepath) == _lt_option.hash then
-                        _ls_return = "success";
-                else
-                        os.rm(_ls_filepath);
-                        _ls_return = "invalid";
-                end
-
-
-                --- return
-                if _ls_return == "success" then
-                        print(_lt_option.name .. " is download success.");
-                elseif _ls_return == "invalid" then
-                        print(_lt_option.name .. " is validation failed.");
-                else
-                        raise(_lt_option.name .. " is download failed!");
-                end
+                                "--dir=" .. _lt_path.dir,
+                                "--out=" .. _lt_option.base,
+                        }
+                );
         end)
 
         set_menu {
@@ -171,7 +199,7 @@ task("task_download")
                         {nil, "name", "kv", "", "Download Name."},
                         {nil, "url", "kv", "", "Download Url."},
                         {nil, "hash", "kv", "", "Download Hash."},
-                        {nil, "file", "kv", "", "Download File."}
+                        {nil, "base", "kv", "", "Download Filename."}
                 }
         }
 task_end()
@@ -188,6 +216,6 @@ task("task_package_debian")
 
                 --- remote
                 task.run("task_remote", {}, _lt_default, "neovim-release");
-                --task.run("task_remote", {}, _lt_default, "neovim-debug");
+                -- task.run("task_remote", {}, _lt_default, "neovim-debug");
         end)
 task_end()
