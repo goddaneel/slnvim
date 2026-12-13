@@ -43,7 +43,7 @@ task("task_main")
 
 
                 --- package
-                if _ls_package == "debian" then
+                if _lt_option.package == "debian" then
                         task.run("task_package_debian", {}, _lt_default);
                 end
         end)
@@ -128,9 +128,18 @@ task("task_download")
 
 
                 --- download
-                print("Downloading: " .. _lt_option.name);
+                if _ls_return == "download" then
+                        print("Downloading: " .. _lt_option.name);
 
-                http.download(_lt_option.url, _ls_filepath, {timeout = 30});
+                        http.download(
+                                _lt_option.url,
+                                _ls_filepath,
+                                {
+                                        timeout = 30,
+                                }
+                        );
+                end
+
 
                 if not os.isfile(_ls_filepath) then
                         _ls_return = "download";
@@ -143,9 +152,7 @@ task("task_download")
 
 
                 --- return
-                if _ls_return == "exist" then
-                        print(_lt_option.name .. " is already avaiable.");
-                elseif _ls_return == "success" then
+                if _ls_return == "success" then
                         print(_lt_option.name .. " is download success.");
                 elseif _ls_return == "invalid" then
                         print(_lt_option.name .. " is validation failed.");
