@@ -5,12 +5,19 @@ set_project("slnvim");
 
 
 ---- variable
+--- projectdir
 local _gs_sourcedir = os.projectdir();
-local _gs_workdir = os.getenv("XMAKE_CONFIGDIR");
-local _gs_workdir_remote = path.join(_gs_workdir, "remote");
-local _gs_workdir_build = path.join(_gs_workdir, "build");
-local _gs_workdir_install = path.join(_gs_workdir, "install");
-local _gs_workdir_export = path.join(_gs_workdir, "export");
+
+
+--- workdir
+local _gs_workdir = os.getenv("XMAKE_CONFIGDIR") or os.workingdir;
+
+local _gt_workdir = {
+        remote = path.join(_gs_workdir, "remote");
+        build = path.join(_gs_workdir, "build");
+        install = path.join(_gs_workdir, "install");
+        export = path.join(_gs_workdir, "export");
+};
 
 
 
@@ -25,13 +32,17 @@ task("task_main")
                 import("core.base.json");
 
 
+                --- option
+                local _lt_option = {
+                        package = option.get("package");
+                };
+
+
                 --- default
                 local _lt_default = json.loadfile("Default.json");
 
 
                 --- package
-                local _ls_package = option.get("package");
-
                 if _ls_package == "debian" then
                         task.run("task_package_debian", {}, _lt_default);
                 end
@@ -90,12 +101,15 @@ task("task_download")
                 };
 
                 for _ls_key,_ls_value in pairs(_lt_option) do
-                        assert(_ls_value ~= "", _ls_key .. " is not available.");
+                        assert(
+                                _ls_value ~= "",
+                                _ls_key .. " is unavailable."
+                        );
                 end
 
 
                 --- path
-                local _ls_dirpath = path.join(_gs_workdir_remote, _lt_option.name);
+                local _ls_dirpath = path.join(_gt_workdir.remote, _lt_option.name);
                 local _ls_filepath = path.join(_ls_dirpath, _lt_option.file);
 
                 os.mkdir(_ls_dirpath);
@@ -114,27 +128,17 @@ task("task_download")
 
 
                 --- download
-                local _li_loop = 0;
-                local _li_retry = 3;
-                local _li_timeout = 10;
-
                 print("Downloading: " .. _lt_option.name);
 
-                while _ls_return == "download" and _li_loop < _li_retry do
-                        _li_loop = _li_loop + 1;
+                http.download(_lt_option.url, _ls_filepath, {timeout = 30});
 
-                        print("(attempt " .. _li_loop .. "/" .. _li_retry .. ")");
-
-                        http.download(_lt_option.url, _ls_filepath);
-
-                        if not os.isfile(_ls_filepath) then
-                                _ls_return = "download";
-                        elseif hash.sha256(_ls_filepath) == _lt_option.hash then
-                                _ls_return = "success";
-                        else
-                                os.rm(_ls_filepath);
-                                _ls_return = "invalid";
-                        end
+                if not os.isfile(_ls_filepath) then
+                        _ls_return = "download";
+                elseif hash.sha256(_ls_filepath) == _lt_option.hash then
+                        _ls_return = "success";
+                else
+                        os.rm(_ls_filepath);
+                        _ls_return = "invalid";
                 end
 
 
