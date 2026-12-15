@@ -1,107 +1,113 @@
----- project
+----- global
 set_project("slnvim");
 
-
-
-
----- function
---- option
-local function _gf_option(_lm_option, _la_list_option)
-        --- variable
-        local _lt_return_option = {};
-
-        --- list
-        for _,_ls_value in ipairs(_la_list_option) do
-                local _ls_loop_option = _lm_option.get(_ls_value);
-
-                if _ls_loop_option == nil or _ls_loop_option == "" then
-                        os.raise(_ls_value .. " is not available");
-                end
-
-                _lt_return_option[_ls_value] = _ls_loop_option;
-        end
-
-        --- return
-        return _lt_return_option;
-end
-
-
-
---- tool
-local function _gf_tool(_lm_tool, _lt_list_tool)
-        --- variable
-        local _lt_return_tool = {};
-
-        --- list
-        for _ls_key,_ls_value in pairs(_lt_list_tool) do
-                local _lt_loop_tool = _lm_tool(
-                        _ls_key,
-                        {
-                                program = _ls_value,
-                                version = true,
-                        }
-                );
-
-                if _lt_loop_tool == nil then
-                        os.raise(_ls_key .. " not found!");
-                end
-
-                _lt_return_tool[_ls_key] = _lt_loop_tool;
-        end
-
-        --- return
-        return _lt_return_tool;
-end
+set_policy("network.mode", "private");
 
 
 
 
----- variable
---- projectdir
-local _gs_sourcedir = os.projectdir();
-
-
---- workdir
-local _gs_workdir = os.getenv("XMAKE_CONFIGDIR") or os.workingdir();
-
-local _gt_workdir = {
-        remote = path.join(_gs_workdir, "remote");
-        build = path.join(_gs_workdir, "build");
-        install = path.join(_gs_workdir, "install");
-        export = path.join(_gs_workdir, "export");
-};
-
-
-
-
----- task
---- main
+----- task
+---- main
 task("task_main")
         on_run(function ()
+                --- init
+                --- main
+                local _GT_ = {
+                        fun = {},
+                        env = {},
+                        default = {},
+                };
+
+
+                --- function
+                -- option
+                _GT_.fun.option = function (_la_list_option)
+                        -- import
+                        import("core.base.option");
+
+                        -- variable
+                        local _lt_return_option = {};
+
+                        -- list
+                        for _,_ls_v1 in ipairs(_la_list_option) do
+                                local _ls_loop = option.get(_ls_v1);
+
+                                if _ls_loop == nil or _ls_loop == "" then
+                                        os.raise(_ls_v1 .. " is not available");
+                                end
+
+                                _lt_return_option[_ls_v1] = _ls_loop;
+                        end
+
+                        -- return
+                        return _lt_return_option;
+                end
+
+                -- tool
+                _GT_.fun.tool = function (_lt_list_tool)
+                        -- import
+                        import("lib.detect.find_tool");
+
+                        -- variable
+                        local _lt_return_tool = {};
+
+                        -- list
+                        for _ls_k1,_ls_v1 in pairs(_lt_list_tool) do
+                                local _lt_loop = find_tool(
+                                        _ls_k1,
+                                        {program = _ls_v1, version = true}
+                                );
+
+                                if _lt_loop == nil then
+                                        os.raise(_ls_k1 .. " not found!");
+                                end
+
+                                _lt_return_tool[_ls_k1] = _lt_loop;
+                        end
+
+                        -- return
+                        return _lt_return_tool;
+                end
+
+
                 --- import
                 import("core.base.task");
                 import("core.base.json");
 
 
-                --- table
-                -- option
-                local _lt_option = _gf_option(
-                        import("core.base.option", {anonymous = true}),
-                        {"package"}
-                );
-
-                -- path
-                local _lt_path = {
-                        default = path.join(_gs_sourcedir, "Default.json"),
+                --- environment
+                _GT_.env = {
+                        sourcedir = path.absolute(
+                                os.projectdir()
+                        ),
+                        workdir = path.absolute(
+                                os.getenv("XMAKE_CONFIGDIR") or os.workingdir()
+                        ),
                 };
 
-                -- default
-                local _lt_default = json.loadfile(_lt_path.default);
+                _GT_.env.work = {
+                        build = path.join(_GT_.env.workdir, "build");
+                        install = path.join(_GT_.env.workdir, "install");
+                        remote = path.join(_GT_.env.workdir, "remote");
+                        prefix = path.join(_GT_.env.workdir, "prefix");
+                        export = path.join(_GT_.env.workdir, "export");
+                };
+
+
+                --- default
+                _GT_.default = json.loadfile(
+                        path.join(_GT_.env.sourcedir, "Default.json")
+                );
+
+
+                --- variable
+                -- option
+                local _lt_option = _GT_.fun.option({"package"});
 
 
                 --- package
                 if _lt_option.package == "debian" then
-                        task.run("task_package_debian", {}, _lt_default);
+                        task.run("task_package_debian", {}, _GT_);
                 end
         end)
 
@@ -120,54 +126,79 @@ task_end()
 
 
 
---- remote
--- remote
+---- file
+--- tree
+task("task_tree")
+        on_run(function (_GT_, _lt_list_tree)
+                --- variable
+                -- tool
+                local _lt_tool = _GT_.fun.tool({chmod = "chmod"})
+
+
+                --- function
+                -- tree
+                local function _lf_tree(_ls_path, _ls_dest, _ls_mod)
+                        _ls_path = path.join(_ls_path, _ls_dest);
+
+                        if _ls_mod ~= nil then
+                                os.mkdir(_ls_path);
+
+                                os.execv(
+                                        _lt_tool.chmod.program,
+                                        {"-v", _ls_mod, _ls_path}
+                                );
+                        end
+
+                        return _ls_path;
+                end
+
+
+                --- tree
+                -- mkdir
+                for _,_lt_v1 in ipairs(_lt_list_tree) do
+                        local _ls_path = "";
+
+                        for _,_lt_v2 in ipairs(_lt_v1) do
+                                _ls_path = _lf_tree(
+                                        _ls_path, _lt_v2.dest, _lt_v2.mod
+                                );
+                        end
+                end
+        end)
+task_end()
+
+
+
+---- remote
 task("task_remote")
-        on_run(function (_lt_default, _ls_target)
+        on_run(function (_GT_, _ls_target)
                 --- import
                 import("core.base.task");
 
+
                 --- download
                 task.run(
-                        "task_download",
+                        "task_download", {}, _GT_,
                         {
                                 name = _ls_target,
-                                url = _lt_default.download[_ls_target].url,
-                                hash = _lt_default.download[_ls_target].hash,
-                                base = _lt_default.download[_ls_target].base,
+                                url = _GT_.default.download[_ls_target].url,
+                                hash = _GT_.default.download[_ls_target].hash,
+                                base = _GT_.default.download[_ls_target].base,
                         }
                 );
         end)
 task_end()
 
 
--- download
 task("task_download")
-        on_run(function ()
-                --- table
-                -- option
-                local _lt_option = _gf_option(
-                        import("core.base.option", {anonymous = true}),
-                        {"name", "url", "hash", "base"}
-                );
-
+        on_run(function (_GT_, _lt_download)
+                --- variable
                 -- tool
-                local _lt_tool = _gf_tool(
-                        import("lib.detect.find_tool", {anonymous = true}),
-                        {aria2c = "aria2c"}
-                );
+                local _lt_tool = _GT_.fun.tool({aria2c = "aria2c"});
 
                 -- path
                 local _lt_path = {
-                        dir = path.join(
-                                _gt_workdir.remote,
-                                _lt_option.name
-                        ),
-                        file = path.join(
-                                _gt_workdir.remote,
-                                _lt_option.name,
-                                _lt_option.base
-                        ),
+                        dir = path.join(_GT_.env.work.remote,_lt_download.name),
                 }
 
 
@@ -181,41 +212,85 @@ task("task_download")
                         {
                                 "--auto-file-renaming=false",
                                 "--check-integrity=true",
-                                "--checksum=" .. "sha-256=" .. _lt_option.hash,
-                                _lt_option.url,
+                                "--checksum=" .. "sha-256=" .. _lt_download.hash,
+                                _lt_download.url,
                                 "--dir=" .. _lt_path.dir,
-                                "--out=" .. _lt_option.base,
+                                "--out=" .. _lt_download.base,
                         }
                 );
         end)
-
-        set_menu {
-                -- info
-                usage = "xmake task_download",
-                description = "Download Task.",
-
-                -- option
-                options = {
-                        {nil, "name", "kv", "", "Download Name."},
-                        {nil, "url", "kv", "", "Download Url."},
-                        {nil, "hash", "kv", "", "Download Hash."},
-                        {nil, "base", "kv", "", "Download Filename."}
-                }
-        }
 task_end()
 
 
 
---- package
--- debian
+---- package
 task("task_package_debian")
-        on_run(function (_lt_default)
+        on_run(function (_GT_)
                 --- import
                 import("core.base.task");
 
+                --- variable
+                -- tool
+                local _lt_tool = _GT_.fun.tool(
+                        {
+                                dpkg = "dpkg",
+                                dpkgdeb = "dpkg-deb",
+                        }
+                );
+
+                -- path
+                local _lt_path = {
+                        prefix = path.join(_GT_.env.work.prefix, "debian"),
+                };
+
+                -- dpkg
+                local _lt_debian = {
+                        package = table.concat(
+                                {
+                                        _GT_.default.name, "-",
+                                        _GT_.default.version, "-",
+                                        os.iorunv(
+                                                _lt_tool.dpkg.program,
+                                                {"--print-architecture"}
+                                        ),
+                                }
+                        ),
+                };
+
+
+                --- tree
+                local _lt_tree = {
+                        {
+                                {dest = _lt_path.prefix, mod = "0755"},
+                                {dest = "DEBIAN", mod = "0755"},
+                        },
+                        {
+                                {dest = _lt_path.prefix, mod = nil},
+                                {dest = "usr", mod = "0755"},
+                        },
+                        {
+                                {dest = _lt_path.prefix, mod = nil},
+                                {dest = "usr", mod = nil},
+                                {dest = "bin", mod = "0755"},
+                        },
+                        {
+                                {dest = _lt_path.prefix, mod = nil},
+                                {dest = "usr", mod = nil},
+                                {dest = "share", mod = "0755"},
+                        },
+                };
+
+                task.run("task_tree", {}, _GT_, _lt_tree);
+
 
                 --- remote
-                task.run("task_remote", {}, _lt_default, "neovim-release");
-                -- task.run("task_remote", {}, _lt_default, "neovim-debug");
+                -- task.run("task_remote", {}, _GT_, "neovim-release");
+                -- task.run("task_remote", {}, _GT_, "neovim-debug");
+
+                --- debain
+                -- dpkg
+                _lt_debian.package =
+
+                print(_lt_debian.package)
         end)
 task_end()
