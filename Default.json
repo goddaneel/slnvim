@@ -11,12 +11,6 @@
             "base": "nvim-linux-x86_64.tar.gz",
             "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz",
             "hash": "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
-        },
-
-        "neovim-debug": {
-            "base": "nvim-linux-x86_64.tar.gz",
-            "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz",
-            "hash": "b5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
         }
     }
 }

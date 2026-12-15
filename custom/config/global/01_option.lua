@@ -2,7 +2,7 @@
 -- mode
 vim.o.compatible = false
 vim.o.backspace = "2"
-vim.o.mouse = ""
+vim.o.mouse = "a"
 vim.o.digraph = false
 vim.o.timeoutlen = 8000
 
