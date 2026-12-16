@@ -418,6 +418,9 @@ task("task_package_debian")
                 );
 
                 -- hash
-                io.writefile(_lt_path.shasum, hash.sha256(_lt_path.package));
+                io.writefile(
+                        _lt_path.shasum,
+                        hash.sha256(_lt_path.package) .. "  " .. _lt_debian.package
+                );
         end)
 task_end()
