@@ -20,15 +20,15 @@ task("task_main")
 
         --- variable
         -- init
-        local _lt_init = slxmake.init({work_tree = true});
+        local _lt_init = slxmake.init.init({work_tree = true});
 
         -- option
-        local _lt_option = slxmake.option({"package"});
+        local _lt_option = slxmake.check.option({"package"});
 
 
         --- package
         if _lt_option.package == "debian" then
-            task.run("task_package_debian", {}, _lt_init);
+            task.run("task_package_debian", {});
         end
     end)
 
@@ -40,7 +40,7 @@ task("task_main")
 
         -- option
         options = {
-            {nil, "package", "kv", "debian", "Package Type."},
+            {"p", "package", "kv", "debian", "Package Type."},
         }
     }
 task_end()
@@ -58,42 +58,96 @@ task("task_package_debian")
 
         --- variable
         -- init
-        local _lt_init = slxmake.init();
+        local _lt_init = slxmake.init.init();
+
+        -- default
+        local _lt_default = _lt_init.default;
 
         -- path
-        local _lt_path = {
+        local _lt_local = {
             prefix = path.join(_lt_init.env.work.prefix, "debian"),
             export = path.join(_lt_init.env.work.export, "debian"),
-        };
-
-        -- remote
-        local _lt_remote = {
-            neovim = {
-                default = _lt_init.default.download["neovim-release"],
-                dest = path.join(_lt_init.env.work.remote, "neovim-release"),
-            },
+            neovim = {},
+            debian = {},
         };
 
 
-        --- download
-        _lt_remote.neovim.file, _lt_remote.neovim.extract = slxmake.download(
-            table.join(_lt_remote.neovim.default, {dest = _lt_remote.neovim.dest})
+        --- remote
+        -- download
+        _lt_local.neovim.remote = slxmake.remote.download(
+            table.join(
+                _lt_default.download["neovim-release"],
+                {
+                    dest = path.join(_lt_init.env.work.remote, "neovim-release"),
+                }
+            )
+        );
+
+        -- extract
+        _lt_local.neovim.extract = slxmake.archive.extract(
+            {
+                input = _lt_local.neovim.remote,
+                output = path.join(_lt_init.env.work.middle, "neovim"),
+                type = _lt_default.download["neovim-release"].base_type,
+                tar_strip = "1",
+            }
+        );
+
+
+        --- debian
+        -- deb
+        _lt_local.debian.package = path.join(
+            _lt_local.export, table.concat(
+                {
+                    _lt_default.version, "_",
+                    _lt_default.name, "_",
+                    _lt_default.package.debian.arch, ".deb"
+                }
+            )
+        )
+
+        -- control
+        _lt_local.debian.control = slxmake.dpkg.control(
+            path.join(_lt_init.env.work.middle, "debian"),
+            {
+                Package = _lt_default.name,
+                Architecture = _lt_default.package.debian.arch,
+                Description = _lt_default.title,
+                Maintainer = _lt_default.author,
+                Depends = _lt_default.package.debian.depends,
+                Suggests = _lt_default.package.debian.suggests,
+                Version = _lt_default.version
+            }
         );
 
 
         --- tree
-        slxmake.tree(
+        -- rmdir
+        if os.exists(_lt_local.prefix) then
+            os.rmdir(_lt_local.prefix);
+        end
+
+        -- tree
+        slxmake.tree.tree(
             {
                 {
-                    {dest = _lt_path.export, mod = {"0755"}},
+                    {dest = _lt_local.export, mod = {"0755"}},
                 },
                 {
-                    {dest = _lt_path.prefix, mod = nil},
+                    {dest = _lt_local.prefix, mod = {"0755"}},
+                    {dest = "DEBIAN", mod = {"0755"}},
+                    {
+                        src = _lt_local.debian.control,
+                        dest = "control", mod = {"0644"},
+                    },
+                },
+                {
+                    {dest = _lt_local.prefix},
                     {dest = "usr", mod = {"0755"}},
                 },
                 {
-                    {dest = _lt_path.prefix, mod = nil},
-                    {dest = "usr", mod = nil},
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"},
                     {dest = "bin", mod = {"0755"}},
                     {
                         src = path.join(
@@ -104,9 +158,9 @@ task("task_package_debian")
                     },
                 },
                 {
-                    {dest = _lt_path.prefix, mod = nil},
-                    {dest = "usr", mod = nil},
-                    {dest = "bin", mod = nil},
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"},
+                    {dest = "bin"},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
@@ -116,8 +170,8 @@ task("task_package_debian")
                     },
                 },
                 {
-                    {dest = _lt_path.prefix, mod = nil},
-                    {dest = "usr", mod = nil},
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"},
                     {dest = "share", mod = {"0755"}},
                     {dest = "slnvim", mod = {"0755"}},
                     {dest = "custom", mod = {"0755"}},
@@ -130,17 +184,30 @@ task("task_package_debian")
                     },
                 },
                 {
-                    {dest = _lt_path.prefix, mod = nil},
-                    {dest = "usr", mod = nil},
-                    {dest = "share", mod = nil},
-                    {dest = "slnvim", mod = nil},
-                    {dest = "backend", mod = {"0755"}},
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"},
+                    {dest = "share"},
+                    {dest = "slnvim"},
+                    {dest = "backend", mod = nil},
                     {
-                        src = _lt_remote.neovim.extract.real,
-                        dest = "neovim", mod = {"0755"},
+                        src = _lt_local.neovim.extract,
+                        mod = {"0755"},
                     },
                 },
+                {
+                    {dest = _lt_local.prefix, mod = {"-R", "go-w"}},
+                },
             }
+        );
+
+
+
+        --- debian
+        --deb
+        slxmake.dpkg.deb(
+            _lt_local.prefix,
+            _lt_local.debian.package,
+            _lt_default.package.debian.hash_type
         );
     end)
 task_end()

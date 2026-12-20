@@ -6,15 +6,22 @@
 
     "version": "0.1.8+fix2",
 
+    "package": {
+        "debian": {
+            "arch": "amd64",
+            "depends": "luajit (>= 2.1.0)",
+            "suggests": "neovim-qt (>= 0.2.19)",
+            "hash_type" : "sha256"
+        }
+    },
+
     "download": {
         "neovim-release": {
             "base": "nvim-linux-x86_64.tar.gz",
+            "base_type" : "tar.gz",
             "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz",
             "hash": "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0",
-            "extract": {
-                "dir" : "nvim-linux-x86_64_X",
-                "real" : "nvim-linux-x86_64"
-            }
+            "hash_type" : "sha256"
         }
     }
 }

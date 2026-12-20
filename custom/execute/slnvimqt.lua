@@ -9,12 +9,12 @@ local _la_exec_nvimqt = {}
 _la_exec_nvimqt = {
         "/usr/bin/nvim-qt",
         "--nvim",
-        "/usr/lib/slnvim/backend/neovim/bin/nvim",
+        "/usr/share/slnvim/backend/neovim/bin/nvim",
         table.concat({...}, " "),
         "--",
         "--clean",
         "-u",
-        "/usr/lib/slnvim/custom/config/config.lua",
+        "/usr/share/slnvim/custom/config/config.lua",
 }
 
 

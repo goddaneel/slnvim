@@ -1,13 +1,13 @@
 ------ function
------ main
-function main(_lt_list_tree)
+----- public
+function tree(_lt_list_tree)
     --- tree
-    -- mkdir
+    -- file
     for _,_lt_v1 in ipairs(_lt_list_tree) do
         local _ls_path = "";
 
         for _,_lt_v2 in ipairs(_lt_v1) do
-            _ls_path = _tree(_ls_path, _lt_v2.src, _lt_v2.dest, _lt_v2.mod);
+            _ls_path = _file(_ls_path, _lt_v2.src, _lt_v2.dest, _lt_v2.mod);
         end
     end
 end
@@ -16,18 +16,22 @@ end
 
 
 ----- private
-function _tree(_ls_path, _ls_src, _ls_dest, _lt_mod)
+function _file(_ls_path, _ls_src, _ls_dest, _lt_mod)
     --- import
     import("slxmake");
 
 
     --- variable
     -- tool
-    local _lt_tool = slxmake.tool({chmod = "chmod"});
+    local _lt_tool = slxmake.check.tool({chmod = "chmod"});
 
 
     --- file
-    if _ls_src ~= nil and _ls_dest ~= nil then
+    if _ls_src ~= nil and _ls_dest ~= nil and _ls_src == _ls_dest then
+        -- chmod
+        _ls_path = path.join(_ls_path, _ls_dest);
+
+    elseif _ls_src ~= nil and _ls_dest ~= nil then
         -- cp (rename)
         _ls_path = path.join(_ls_path, _ls_dest);
         os.cp(_ls_src, _ls_path, {rootdir = path.directory(_ls_src)});

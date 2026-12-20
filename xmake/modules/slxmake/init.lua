@@ -1,6 +1,7 @@
 ------ function
------ main
-function main(_lt_option)
+----- public
+---- init
+function init(_lt_option)
     --- variable
     -- init
     local _lt_init = {};
@@ -21,6 +22,7 @@ function main(_lt_option)
         _lt_init.env.work = _work(_lt_init);
     end
 
+    -- work_tree
     if _lt_option.work_tree then
         _work_tree(_lt_init);
     end
@@ -39,6 +41,7 @@ end
 
 
 ----- private
+---- work
 function _work(_lt_init)
     --- variable
     local _lt_work = {};
@@ -47,7 +50,7 @@ function _work(_lt_init)
     --- list
     local _la_work = {
         "build", "install",
-        "remote", "prefix", "export",
+        "middle", "remote", "prefix", "export",
     };
 
 
@@ -63,6 +66,7 @@ end
 
 
 
+---- work_tree
 function _work_tree(_lt_init)
     --- import
     import("slxmake");
@@ -70,12 +74,13 @@ function _work_tree(_lt_init)
 
     --- file
     for _ls_k1,_ls_v1 in pairs(_lt_init.env.work) do
-        slxmake.tree({{{dest = _ls_v1, mod = {"0755"}}}});
+        slxmake.tree.tree({{{dest = _ls_v1, mod = {"0755"}}}});
     end
 end
 
 
 
+---- default
 function _default(_lt_init)
     --- import
     import("core.base.json");
