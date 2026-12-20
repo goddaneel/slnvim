@@ -99,8 +99,8 @@ task("task_package_debian")
         _lt_local.debian.package = path.join(
             _lt_local.export, table.concat(
                 {
-                    _lt_default.version, "_",
                     _lt_default.name, "_",
+                    _lt_default.version, "_",
                     _lt_default.package.debian.arch, ".deb"
                 }
             )
@@ -125,6 +125,10 @@ task("task_package_debian")
         -- rmdir
         if os.exists(_lt_local.prefix) then
             os.rmdir(_lt_local.prefix);
+        end
+
+        if os.exists(_lt_local.export) then
+            os.rmdir(_lt_local.export);
         end
 
         -- tree
