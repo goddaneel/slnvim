@@ -1,0 +1,24 @@
+#!/usr/bin/luajit
+
+
+--- variable
+local _la_exec_neovide = {
+    "/usr/share/slnvim/frontend/neovide/bin/neovide",
+    "--neovim-bin", "/usr/share/slnvim/backend/neovim/bin/nvim",
+    "--",
+    "--clean", "-u", "/usr/share/slnvim/custom/config/config.lua",
+}
+
+
+--- argument
+for _,_ls_v1 in ipairs({...}) do
+    _la_exec_neovide[#_la_exec_neovide + 1] = _ls_v1
+end
+
+
+--- join
+local _ls_exec_neovide = [["]] .. table.concat(_la_exec_neovide, [[" "]]) .. [["]]
+
+
+--- execute
+os.execute(_ls_exec_neovide)

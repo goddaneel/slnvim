@@ -100,7 +100,7 @@ task("task_package_debian")
                 neovide = slxmake.archive.extract(
                     {
                         input = _lt_local.remote.neovide,
-                        output = path.join(_lt_init.env.work.middle, "neovide"),
+                        output = path.join(_lt_init.env.work.middle, "neovide", "bin"),
                         type = "tar.gz",
                     }
                 ),
