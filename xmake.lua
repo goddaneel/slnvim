@@ -216,9 +216,10 @@ task("task_package_debian")
                     {dest = _lt_local.prefix},
                     {dest = "usr"}, {dest = "share"}, {dest = "slnvim"},
                     {dest = "frontend", mod = "0755"},
+                    {dest = "neovide", mod = "0755"},
                     {
                         src = _lt_local.extract.neovide,
-                        mod = {"0755"},
+                        dest = "bin", mod = {"0755"},
                     },
                 },
                 {
