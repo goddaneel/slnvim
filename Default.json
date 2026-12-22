@@ -4,7 +4,8 @@
     "id": "io.goddaneel.slnvim",
     "author": "goddaneel",
 
-    "version": "0.1.8+fix4",
+    "version": "0.1.9+beta1",
+
 
     "package": {
         "debian": {
@@ -15,12 +16,19 @@
         }
     },
 
+
     "download": {
-        "neovim-release": {
+        "neovim": {
             "base": "nvim-linux-x86_64.tar.gz",
-            "base_type" : "tar.gz",
             "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz",
             "hash": "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0",
+            "hash_type" : "sha256"
+        },
+
+        "neovide": {
+            "base": "neovide-linux-x86_64.tar.gz",
+            "url": "https://github.com/neovide/neovide/releases/download/0.17.7/neovide-linux-x86_64.tar.gz",
+            "hash": "eafac9690af5949b196d6bd144fade968cda1847903031bb334ff19ccb9520ff",
             "hash_type" : "sha256"
         }
     }

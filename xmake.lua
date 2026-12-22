@@ -67,31 +67,44 @@ task("task_package_debian")
         local _lt_local = {
             prefix = path.join(_lt_init.env.work.prefix, "debian"),
             export = path.join(_lt_init.env.work.export, "debian"),
-            neovim = {},
-            debian = {},
+            remote = {}, extract = {}, debian = {},
         };
 
 
         --- remote
         -- download
-        _lt_local.neovim.remote = slxmake.remote.download(
-            table.join(
-                _lt_default.download["neovim-release"],
-                {
-                    dest = path.join(_lt_init.env.work.remote, "neovim-release"),
-                }
-            )
-        );
+        _lt_local.remote = {
+                neovim = slxmake.remote.download(
+                    table.join(
+                        _lt_default.download["neovim"],
+                        {dest = path.join(_lt_init.env.work.remote, "neovim")}
+                    )
+                ),
+                neovide = slxmake.remote.download(
+                    table.join(
+                        _lt_default.download["neovide"],
+                        {dest = path.join(_lt_init.env.work.remote, "neovide")}
+                    )
+                )
+        };
 
         -- extract
-        _lt_local.neovim.extract = slxmake.archive.extract(
-            {
-                input = _lt_local.neovim.remote,
-                output = path.join(_lt_init.env.work.middle, "neovim"),
-                type = _lt_default.download["neovim-release"].base_type,
-                tar_strip = "1",
-            }
-        );
+        _lt_local.extract = {
+                neovim = slxmake.archive.extract(
+                    {
+                        input = _lt_local.remote.neovim,
+                        output = path.join(_lt_init.env.work.middle, "neovim"),
+                        type = "tar.gz", tar_strip = "1",
+                    }
+                ),
+                neovide = slxmake.archive.extract(
+                    {
+                        input = _lt_local.remote.neovide,
+                        output = path.join(_lt_init.env.work.middle, "neovide"),
+                        type = "tar.gz",
+                    }
+                ),
+        };
 
 
         --- debian
@@ -148,10 +161,6 @@ task("task_package_debian")
                 {
                     {dest = _lt_local.prefix},
                     {dest = "usr", mod = {"0755"}},
-                },
-                {
-                    {dest = _lt_local.prefix},
-                    {dest = "usr"},
                     {dest = "bin", mod = {"0755"}},
                     {
                         src = path.join(
@@ -163,8 +172,7 @@ task("task_package_debian")
                 },
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"},
-                    {dest = "bin"},
+                    {dest = "usr"}, {dest = "bin"},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
@@ -180,21 +188,25 @@ task("task_package_debian")
                     {dest = "slnvim", mod = {"0755"}},
                     {dest = "custom", mod = {"0755"}},
                     {
-                        src = path.join(
-                            _lt_init.env.source_dir,
-                            "custom", "config"
-                        ),
+                        src = path.join(_lt_init.env.source_dir, "custom", "config"),
                         mod = {"0755"},
                     },
                 },
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"},
-                    {dest = "share"},
-                    {dest = "slnvim"},
-                    {dest = "backend", mod = nil},
+                    {dest = "usr"}, {dest = "share"}, {dest = "slnvim"},
+                    {dest = "backend", mod = "0755"},
                     {
-                        src = _lt_local.neovim.extract,
+                        src = _lt_local.extract.neovim,
+                        mod = {"0755"},
+                    },
+                },
+                {
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"}, {dest = "share"}, {dest = "slnvim"},
+                    {dest = "frontend", mod = "0755"},
+                    {
+                        src = _lt_local.extract.neovide,
                         mod = {"0755"},
                     },
                 },
