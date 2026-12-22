@@ -3,7 +3,7 @@
 
 --- variable
 local _la_exec_neovide = {
-    "/usr/share/slnvim/frontend/neovide/bin/neovide",
+    "/usr/share/slnvim/frontend/neovide/neovide",
     "--neovim-bin", "/usr/share/slnvim/backend/neovim/bin/nvim",
     "--",
     "--clean", "-u", "/usr/share/slnvim/custom/config/config.lua",
