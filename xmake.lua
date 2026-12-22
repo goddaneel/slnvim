@@ -176,6 +176,17 @@ task("task_package_debian")
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
+                            "custom", "execute", "slneovide.lua"
+                        ),
+                        dest = "slneovide", mod = {"0755"},
+                    },
+                },
+                {
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"}, {dest = "bin"},
+                    {
+                        src = path.join(
+                            _lt_init.env.source_dir,
                             "custom", "execute", "slnvimqt.lua"
                         ),
                         dest = "slnvimqt", mod = {"0755"},
