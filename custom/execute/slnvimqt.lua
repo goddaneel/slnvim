@@ -25,7 +25,7 @@ for _,_ls_v1 in ipairs({...}) do
 end
 
 -- neovim
-for _,_ls_v1 in (_la_exec_neovim) do
+for _,_ls_v1 in ipairs(_la_exec_neovim) do
     _la_exec_nvimqt[#_la_exec_nvimqt + 1] = _ls_v1;
 end
 
