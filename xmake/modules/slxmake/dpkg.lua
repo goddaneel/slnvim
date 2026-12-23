@@ -8,7 +8,8 @@ function deb(_ls_input, _ls_output, _ls_hashtype)
     -- tool
     local _lt_tool = slxmake.check.tool({dpkgdeb = "dpkg-deb"});
 
-    -- hashfile
+    -- path
+    _ls_output_filename = path.filename(_ls_output);
     _ls_output_hashfile = _ls_output .. "." .. _ls_hashtype;
 
 
@@ -25,7 +26,7 @@ function deb(_ls_input, _ls_output, _ls_hashtype)
     -- hash
     io.writefile(
         _ls_output_hashfile,
-        hash.sha256(_ls_output) .. "  " .. _ls_output
+        hash.sha256(_ls_output) .. "  " .. _ls_output_filename
     );
 
     --- return

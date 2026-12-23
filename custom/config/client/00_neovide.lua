@@ -21,12 +21,14 @@ vim.o.runtimepath = table.concat(_la_vim_runtimepath, ",");
 --- require
 -- global
 require("01_option");
+require("01_variable");
 require("01_keymap");
 require("02_highlight");
 require("02_filetype");
 require("03_toggle");
 require("03_config");
 require("03_hotkey");
+require("03_space");
 require("03_abbrev");
 
 

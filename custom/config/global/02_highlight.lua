@@ -1,80 +1,80 @@
---- vim.api.nvim_set_hl
--- WinBar
+---- vim.api.nvim_set_hl
+--- WinBar
 vim.api.nvim_set_hl(
-        0,
-        "WinBar",
-        {
-                bg = "NvimDarkGrey4",
-        }
-)
+    0,
+    "WinBar",
+    {
+        bg = "NvimDarkGrey4",
+    }
+);
 
 
--- StatusLine
+--- StatusLine
 vim.api.nvim_set_hl(
-        0,
-        "StatusLine",
-        {
-                link = "Winbar",
-        }
-)
+    0,
+    "StatusLine",
+    {
+        link = "Winbar",
+    }
+);
 
 
--- StatusLineNC
+--- StatusLineNC
 vim.api.nvim_set_hl(
-        0,
-        "StatusLineNC",
-        {
-                link = "WinbarNC",
-        }
-)
+    0,
+    "StatusLineNC",
+    {
+        link = "WinbarNC",
+    }
+);
 
 
--- MsgArea
+--- MsgArea
 vim.api.nvim_set_hl(
-        0,
-        "MsgArea",
-        {
-                bg = "NvimDarkGrey3",
-        }
-)
+    0,
+    "MsgArea",
+    {
+        bg = "NvimDarkGrey3",
+    }
+);
 
 
--- LineNr
+--- LineNr
 vim.api.nvim_set_hl(
-        0,
-        "LineNr",
-        {
-                fg = "NvimDarkGrey4",
-        }
-)
+    0,
+    "LineNr",
+    {
+        fg = "NvimDarkGrey4",
+    }
+);
 
 
--- CurosrLine
+--- CurosrLine
 vim.api.nvim_set_hl(
-        0,
-        "CursorLine",
-        {
-                bg = "NvimDarkGrey2",
-        }
-)
+    0,
+    "CursorLine",
+    {
+        bg = "NvimDarkGrey2",
+    }
+);
 
 
--- NonText
+--- NonText
 vim.api.nvim_set_hl(
-        0,
-        "NonText",
-        {
-                fg = "NvimDarkGrey3",
-        }
-)
+    0,
+    "NonText",
+    {
+        fg = "NvimDarkGrey3",
+    }
+);
 
 
--- Comment
+--- Comment
 vim.api.nvim_set_hl(
-        0,
-        "Comment",
-        {
-                fg = "Grey",
-                italic = true,
-        }
+    0,
+    "Comment",
+    {
+        fg = "Grey",
+        italic = true,
+    }
 )

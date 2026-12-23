@@ -1,55 +1,55 @@
---- vim.o
--- mode
-vim.o.compatible = false
-vim.o.backspace = "2"
-vim.o.mouse = "a"
-vim.o.digraph = false
-vim.o.timeoutlen = 8000
+---- vim.o
+--- mode
+vim.o.compatible = false;
+vim.o.backspace = "2";
+vim.o.mouse = "a";
+vim.o.digraph = false;
+vim.o.timeoutlen = 8000;
 
 
--- edit
-vim.o.tabstop = 8
-vim.o.softtabstop = 8
-vim.o.shiftwidth = 8
-vim.o.expandtab = true
-vim.o.autoindent = true
-vim.o.smartindent = false
+--- edit
+vim.o.tabstop = 8;
+vim.o.softtabstop = 8;
+vim.o.shiftwidth = 8;
+vim.o.expandtab = true;
+vim.o.autoindent = true;
+vim.o.smartindent = false;
 
 
--- edit clipboard
-vim.o.clipboard = "unnamedplus"
+--- edit clipboard
+vim.o.clipboard = "unnamedplus";
 
 
--- style
-vim.o.number = true
-vim.o.relativenumber = false
-vim.o.list = true
-vim.o.wrap = true
-vim.o.linebreak = false
-vim.o.cursorline = true
-vim.o.scrolloff = 8
-vim.o.sidescrolloff = 8
+--- style
+vim.o.number = true;
+vim.o.relativenumber = false;
+vim.o.list = true;
+vim.o.wrap = true;
+vim.o.linebreak = false;
+vim.o.cursorline = true;
+vim.o.scrolloff = 8;
+vim.o.sidescrolloff = 8;
 
 
--- style listchars
+--- style listchars
 vim.o.listchars = ([[
 tab:◢■◣,
 trail:▲,
 eol:▼,
 extends:▶,
 precedes:◀,
-]]):gsub("[%c%s]", "")..""
+]]):gsub("[%c%s]", "").."";
 
 
--- status
-vim.o.report = 0
-vim.o.showmode = true
-vim.o.showcmd = true
-vim.o.laststatus = 2
-vim.o.showtabline = 2
+--- status
+vim.o.report = 0;
+vim.o.showmode = true;
+vim.o.showcmd = true;
+vim.o.laststatus = 2;
+vim.o.showtabline = 2;
 
 
--- status winbar
+--- status winbar
 vim.o.winbar = ([[
 %([%f]%)
 %<
@@ -62,10 +62,10 @@ vim.o.winbar = ([[
 %([%{&ff}]%)
 %<
 %([%{&ts},%{&sts},%{&sw},%{&et}]%)
-]]):gsub("[%c%s]", "")..""
+]]):gsub("[%c%s]", "").."";
 
 
--- status statusline
+--- status statusline
 vim.o.statusline = ([[
 [%n]
 %<
@@ -78,31 +78,24 @@ vim.o.statusline = ([[
 %<
 %([%{&enc}]%)
 [%{mode()}]
-]]):gsub("[%c%s]", "")..""
+]]):gsub("[%c%s]", "").."";
 
 
--- spilt
-vim.o.splitright = true
-vim.o.splitbelow = true
+--- spilt
+vim.o.splitright = true;
+vim.o.splitbelow = true;
 
 
--- search
-vim.o.showmatch = true
-vim.o.hlsearch = false
-vim.o.ignorecase = false
-vim.o.incsearch = true
-vim.o.smartcase = false
+--- search
+vim.o.showmatch = true;
+vim.o.hlsearch = false;
+vim.o.ignorecase = false;
+vim.o.incsearch = true;
+vim.o.smartcase = false;
 
 
--- file
-vim.o.autochdir = true
-vim.o.autoread = false
-vim.o.backup = false
-vim.o.viminfo = ""
-
-
-
---- vim.g
--- netrw
-vim.g.netrw_mousemaps = 0
-vim.g.netrw_keepdir = 0
+--- file
+vim.o.autochdir = true;
+vim.o.autoread = false;
+vim.o.backup = false;
+vim.o.viminfo = "";
