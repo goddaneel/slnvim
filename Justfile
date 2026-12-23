@@ -33,6 +33,12 @@ xmake-main arg1:
 
 
 [no-cd]
+xmake-test arg1:
+    just xmake-config
+    just xmake-main "{{arg1}}"
+
+
+[no-cd]
 xmake-work arg1:
     just clean-xmake
     just xmake-config
