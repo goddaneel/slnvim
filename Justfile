@@ -29,7 +29,7 @@ xmake-config:
 
 [no-cd]
 xmake-main arg1:
-    xmake task_main --package="{{arg1}}"
+    xmake task_main -p "{{arg1}}"
 
 
 [no-cd]
