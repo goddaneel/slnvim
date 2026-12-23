@@ -1,6 +1,6 @@
 ---- vim.keymap
 --- tab
-vim.keymap(
+vim.keymap.set(
     "n",
     [[<SPACE>tw]],
     [[:tabnew "."]]
