@@ -128,7 +128,6 @@ task("task_package_debian")
                 Description = _lt_default.title,
                 Maintainer = _lt_default.author,
                 Depends = _lt_default.package.debian.depends,
-                Suggests = _lt_default.package.debian.suggests,
                 Version = _lt_default.version
             }
         );
@@ -165,6 +164,17 @@ task("task_package_debian")
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
+                            "custom", "execute", "nvimsu.bash"
+                        ),
+                        dest = "nvimsu", mod = {"0755"},
+                    },
+                },
+                {
+                    {dest = _lt_local.prefix},
+                    {dest = "usr"}, {dest = "bin"},
+                    {
+                        src = path.join(
+                            _lt_init.env.source_dir,
                             "custom", "execute", "slnvim.lua"
                         ),
                         dest = "slnvim", mod = {"0755"},
@@ -179,17 +189,6 @@ task("task_package_debian")
                             "custom", "execute", "slneovide.lua"
                         ),
                         dest = "slneovide", mod = {"0755"},
-                    },
-                },
-                {
-                    {dest = _lt_local.prefix},
-                    {dest = "usr"}, {dest = "bin"},
-                    {
-                        src = path.join(
-                            _lt_init.env.source_dir,
-                            "custom", "execute", "slnvimqt.lua"
-                        ),
-                        dest = "slnvimqt", mod = {"0755"},
                     },
                 },
                 {

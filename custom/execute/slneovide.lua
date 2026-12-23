@@ -14,7 +14,7 @@ local _la_exec_neovim = {
     "--",
     "--clean",
     "-u",
-    "/usr/share/slnvim/custom/config/config.lua",
+    "/usr/share/slnvim/custom/config/global/00_global.lua",
 };
 
 
