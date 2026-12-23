@@ -2,6 +2,12 @@
 --- tab
 vim.keymap.set(
     "n",
-    [[<SPACE>tw]],
-    [[:tabnew "."]]
+    [[<SPACE>td]],
+    [[:tabnew | edit .<CR><ESC>]]
+);
+
+vim.keymap.set(
+    "n",
+    [[<SPACE>tt]],
+    [[:tabnew | terminal<CR><ESC>]]
 );

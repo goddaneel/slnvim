@@ -1,5 +1,5 @@
---- path
--- package.path
+---- path
+--- package.path
 local _la_package_path = {
     "/usr/share/slnvim/custom/config/global/?.lua",
     "/usr/share/slnvim/custom/config/ftplugin/?.lua",
@@ -8,7 +8,7 @@ local _la_package_path = {
 
 package.path = table.concat(_la_package_path, ";");
 
--- vim.o.runtimepat
+--- vim.o.runtimepat
 local _la_vim_runtimepath = {
     "/usr/share/slnvim/custom/config",
     vim.o.runtimepath,
@@ -17,8 +17,8 @@ local _la_vim_runtimepath = {
 vim.o.runtimepath = table.concat(_la_vim_runtimepath, ",");
 
 
---- require
--- global
+---- require
+--- global
 require("01_option");
 require("01_variable");
 require("01_keymap");

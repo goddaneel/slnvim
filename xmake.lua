@@ -12,6 +12,7 @@ add_moduledirs(path.join(os.projectdir(), "xmake", "modules"));
 ------ includes
 ----- plan
 includes("plan/debian");
+
 includes("plan/test");
 
 
@@ -81,36 +82,36 @@ task("task_unit_download")
         --- remote
         -- download
         _lt_local.remote = {
-                neovim = slxmake.remote.download(
-                    table.join(
-                        _lt_default.download["neovim"],
-                        {dest = path.join(_lt_init.env.work.remote, "neovim")}
-                    )
-                ),
-                neovide = slxmake.remote.download(
-                    table.join(
-                        _lt_default.download["neovide"],
-                        {dest = path.join(_lt_init.env.work.remote, "neovide")}
-                    )
+            neovim = slxmake.remote.download(
+                table.join(
+                    _lt_default.download["neovim"],
+                    {dest = path.join(_lt_init.env.work.remote, "neovim")}
                 )
+            ),
+            neovide = slxmake.remote.download(
+                table.join(
+                    _lt_default.download["neovide"],
+                    {dest = path.join(_lt_init.env.work.remote, "neovide")}
+                )
+            )
         };
 
         -- extract
         _lt_local.extract = {
-                neovim = slxmake.archive.extract(
-                    {
-                        input = _lt_local.remote.neovim,
-                        output = path.join(_lt_init.env.work.middle, "neovim"),
-                        type = "tar.gz", tar_strip = "1",
-                    }
-                ),
-                neovide = slxmake.archive.extract(
-                    {
-                        input = _lt_local.remote.neovide,
-                        output = path.join(_lt_init.env.work.middle, "neovide"),
-                        type = "tar.gz",
-                    }
-                ),
+            neovim = slxmake.archive.extract(
+                {
+                    input = _lt_local.remote.neovim,
+                    output = path.join(_lt_init.env.work.middle, "neovim"),
+                    type = "tar.gz", tar_strip = "1",
+                }
+            ),
+            neovide = slxmake.archive.extract(
+                {
+                    input = _lt_local.remote.neovide,
+                    output = path.join(_lt_init.env.work.middle, "neovide"),
+                    type = "tar.gz",
+                }
+            ),
         };
     end)
 task_end();
