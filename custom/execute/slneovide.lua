@@ -1,16 +1,16 @@
-#!/usr/bin/luajit
+#!/usr/share/slnvim/backend/neovim/bin/nvim -l
 
 
 --- variable
 -- neovide
-local _la_exec_neovide = {
+local _ga_exec_neovide = {
     "/usr/share/slnvim/frontend/neovide/bin/neovide",
     "--neovim-bin",
     "/usr/share/slnvim/backend/neovim/bin/nvim",
 }
 
 -- neovim
-local _la_exec_neovim = {
+local _ga_exec_neovim = {
     "--",
     "--clean",
     "-u",
@@ -21,16 +21,18 @@ local _la_exec_neovim = {
 --- join
 -- argument
 for _,_ls_v1 in ipairs({...}) do
-    _la_exec_neovide[#_la_exec_neovide + 1] = _ls_v1;
+    _ga_exec_neovide[#_ga_exec_neovide + 1] = _ls_v1;
 end
 
 -- neovim
-for _,_ls_v1 in ipairs(_la_exec_neovim) do
-    _la_exec_neovide[#_la_exec_neovide + 1] = _ls_v1;
+for _,_ls_v1 in ipairs(_ga_exec_neovim) do
+    _ga_exec_neovide[#_ga_exec_neovide + 1] = _ls_v1;
 end
 
 -- execute
-local _ls_exec_neovide = [["]] .. table.concat(_la_exec_neovide, [[" "]]) .. [["]];
+local _ls_exec_neovide = "";
+_ls_exec_neovide = table.concat(_ga_exec_neovide, [[" "]]);
+_ls_exec_neovide = [["]] .. _ls_exec_neovide .. [["]];
 
 
 --- execute

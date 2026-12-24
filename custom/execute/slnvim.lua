@@ -1,9 +1,9 @@
-#!/usr/bin/luajit
+#!/usr/share/slnvim/backend/neovim/bin/nvim -l
 
 
 --- variable
 -- neovim
-local _la_exec_neovim = {
+local _ga_exec_neovim = {
     "/usr/share/slnvim/backend/neovim/bin/nvim",
     "--clean",
     "-u",
@@ -14,11 +14,11 @@ local _la_exec_neovim = {
 --- join
 -- argument
 for _,_ls_v1 in ipairs({...}) do
-    _la_exec_neovim[#_la_exec_neovim + 1] = _ls_v1;
+    _ga_exec_neovim[#_ga_exec_neovim + 1] = _ls_v1;
 end
 
 -- execute
-local _ls_exec_neovim = [["]] .. table.concat(_la_exec_neovim, [[" "]]) .. [["]];
+local _ls_exec_neovim = [["]] .. table.concat(_ga_exec_neovim, [[" "]]) .. [["]];
 
 
 --- execute
