@@ -134,14 +134,25 @@ task("task_plan_test")
         os.cd(_lt_local.prefix);
 
         -- path
-        _lt_local.bin_path = path.join(_lt_local.prefix, "usr", "bin");
+        _lt_local.bin_path = {
+            path.join(
+                _lt_local.prefix, "usr", "share", "slnvim",
+                "backend", "neovim", "bin"
+            ),
+            path.join(
+                _lt_local.prefix, "usr", "share", "slnvim",
+                "frontend", "neovide", "bin"
+            ),
+            path.join(_lt_local.prefix, "usr", "bin"),
+            os.getenv("PATH"),
+        };
 
         -- execute
         os.execv(
             _lt_tool.shell.program, {},
             {
                 envs = {
-                    PATH = _lt_local.bin_path .. ":" .. os.getenv("PATH"),
+                    PATH = table.concat(_lt_local.bin_path, ":"),
                     _ES_prefix = _lt_local.prefix,
                 }
             }

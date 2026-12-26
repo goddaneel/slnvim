@@ -1,42 +1,46 @@
-#!/usr/bin/luajit
+#!/usr/bin/env -S nvim -l
 
 
---- path
--- prefix
-local _gs_prefix = os.getenv("_ES_prefix");
+
+---- name
+local _gs_prefix;
+local _gs_exec_neovide;
+local _ga_exec_neovide;
+local _ga_exec_neovim;
 
 
---- variable
--- neovide
-local _la_exec_neovide = {
+
+---- variable
+--- prefix
+_gs_prefix = os.getenv("_ES_prefix") or "/";
+
+
+--- neovide
+_ga_exec_neovide = {
     _gs_prefix .. "/usr/share/slnvim/frontend/neovide/bin/neovide",
     "--neovim-bin",
     _gs_prefix .. "/usr/share/slnvim/backend/neovim/bin/nvim",
 }
 
--- neovim
-local _la_exec_neovim = {
+
+--- neovim
+_ga_exec_neovim = {
     "--",
-    "--clean",
-    "-u",
+    "--clean", "-u",
     _gs_prefix .. "/usr/share/slnvim/custom/config/test/00_test.lua",
 };
 
 
+--- argument
+vim.list_extend(_ga_exec_neovide, {...});
+vim.list_extend(_ga_exec_neovide, _ga_exec_neovim);
+
+
+
+---- execute
 --- join
--- argument
-for _,_ls_v1 in ipairs({...}) do
-    _la_exec_neovide[#_la_exec_neovide + 1] = _ls_v1;
-end
-
--- neovim
-for _,_ls_v1 in ipairs(_la_exec_neovim) do
-    _la_exec_neovide[#_la_exec_neovide + 1] = _ls_v1;
-end
-
--- execute
-local _ls_exec_neovide = [["]] .. table.concat(_la_exec_neovide, [[" "]]) .. [["]];
+_gs_exec_neovide = [["]] .. table.concat(_ga_exec_neovide, [[" "]]) .. [["]];
 
 
 --- execute
-os.execute(_ls_exec_neovide);
+os.execute(_gs_exec_neovide);
