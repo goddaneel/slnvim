@@ -1,6 +1,6 @@
 ---- vim.g
 --- mapleader
-vim.g.mapleader = "\t";
+vim.g.mapleader = '\t';
 
 
 --- netrw

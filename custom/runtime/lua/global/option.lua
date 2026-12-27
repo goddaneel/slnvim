@@ -1,8 +1,8 @@
 ---- vim.o
 --- mode
 vim.o.compatible = false;
-vim.o.backspace = "2";
-vim.o.mouse = "a";
+vim.o.backspace = '2';
+vim.o.mouse = 'a';
 vim.o.digraph = false;
 vim.o.timeoutlen = 8000;
 
@@ -17,7 +17,7 @@ vim.o.smartindent = false;
 
 
 --- edit clipboard
-vim.o.clipboard = "unnamedplus";
+vim.o.clipboard = 'unnamedplus';
 
 
 --- style
@@ -32,13 +32,16 @@ vim.o.sidescrolloff = 8;
 
 
 --- style listchars
-vim.o.listchars = ([[
-tab:◢■◣,
-trail:▲,
-eol:▼,
-extends:▶,
-precedes:◀,
-]]):gsub("[%c%s]", "").."";
+vim.o.listchars = table.concat(
+    {
+        [[tab:◢■◣]],
+        [[trail:▲]],
+        [[eol:▼]],
+        [[extends:▶]],
+        [[precedes:◀]],
+    },
+    [[,]]
+);
 
 
 --- status
@@ -50,35 +53,39 @@ vim.o.showtabline = 2;
 
 
 --- status winbar
-vim.o.winbar = ([[
-%([%f]%)
-%<
-%([%c,%l]%)
-%=
-%m
-%([%{&ft},%{&syn}]%)
-%([%{&fenc}]%)
-%=
-%([%{&ff}]%)
-%<
-%([%{&ts},%{&sts},%{&sw},%{&et}]%)
-]]):gsub("[%c%s]", "").."";
+vim.o.winbar = table.concat(
+    {
+        '%([%f]%)',
+        '%<',
+        '%([%c,%l]%)',
+        '%=',
+        '%m',
+        '%([%{&ft},%{&syn}]%)',
+        '%([%{&fenc}]%)',
+        '%=',
+        '%([%{&ff}]%)',
+        '%<',
+        '%([%{&ts},%{&sts},%{&sw},%{&et}]%)',
+    }
+);
 
 
 --- status statusline
-vim.o.statusline = ([[
-[%n]
-%<
-%([%p,%L]%)
-%=
-%r
-%w
-%h
-%=
-%<
-%([%{&enc}]%)
-[%{mode()}]
-]]):gsub("[%c%s]", "").."";
+vim.o.statusline = table.concat(
+    {
+        '[%n]',
+        '%<',
+        '%([%p,%L]%)',
+        '%=',
+        '%r',
+        '%w',
+        '%h',
+        '%=',
+        '%<',
+        '%([%{&enc}]%)',
+        '[%{mode()}]',
+    }
+);
 
 
 --- spilt
@@ -98,4 +105,4 @@ vim.o.smartcase = false;
 vim.o.autochdir = true;
 vim.o.autoread = false;
 vim.o.backup = false;
-vim.o.viminfo = "";
+vim.o.viminfo = '';

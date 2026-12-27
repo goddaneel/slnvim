@@ -1,10 +1,10 @@
 ---- vim.api.nvim_create_autocmd
 --- global
 vim.api.nvim_create_autocmd(
-    "FileType",
+    'FileType',
     {
-        callback = function()
-            vim.o.formatoptions = "tcqj";
+        callback = function ()
+            vim.o.formatoptions = 'tcqj';
         end
     }
 );
