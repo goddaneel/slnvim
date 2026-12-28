@@ -7,13 +7,11 @@ declare -x VISUAL="nvim"
 
 
 ## array
-declare -ga "_ga_exec_nvimsu"
-
-_ga_exec_nvimsu=(
+declare -ga _ga_exec_nvimsu=(
     '/usr/bin/sudo'
     '/usr/bin/nvim'
     --clean
-    -u "/usr/share/slnvim/custom/config/global/00_global.lua"
+    -u "/usr/share/slnvim/custom/initial/nvimsu.lua"
     -c "set clipboard="
     "${@}"
 )

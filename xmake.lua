@@ -1,9 +1,9 @@
 ------ global
-set_project("slnvim");
+set_project('slnvim');
 
-set_policy("network.mode", "private");
+set_policy('network.mode', 'private');
 
-add_moduledirs(path.join(os.projectdir(), "xmake", "modules"));
+add_moduledirs(path.join(os.projectdir(), 'xmake', 'modules'));
 
 
 
@@ -11,9 +11,9 @@ add_moduledirs(path.join(os.projectdir(), "xmake", "modules"));
 
 ------ includes
 ----- plan
-includes("plan/debian");
+includes('plan/debian');
 
-includes("plan/test");
+includes('plan/test');
 
 
 
@@ -21,11 +21,11 @@ includes("plan/test");
 
 ------ task
 ----- main
-task("task_main")
+task('task_main')
     on_run(function ()
         --- import
-        import("core.base.task");
-        import("slxmake");
+        import('core.base.task');
+        import('slxmake');
 
 
         --- variable
@@ -33,26 +33,26 @@ task("task_main")
         local _lt_init = slxmake.init.init({work_tree = true});
 
         -- option
-        local _lt_option = slxmake.check.option({"plan"});
+        local _lt_option = slxmake.check.option({'plan'});
 
 
         --- plan
-        if _lt_option.plan == "debian" then
-            task.run("task_plan_debian", {});
-        elseif _lt_option.plan == "test" then
-            task.run("task_plan_test", {});
+        if _lt_option.plan == 'debian' then
+            task.run('task_plan_debian', {});
+        elseif _lt_option.plan == 'test' then
+            task.run('task_plan_test', {});
         end
     end)
 
 
     set_menu {
         -- info
-        usage = "xmake task_main",
-        description = "Main Task.",
+        usage = 'xmake task_main',
+        description = 'Main Task.',
 
         -- option
         options = {
-            {"p", "plan", "kv", "debian", "Plan Type."},
+            {'p', 'plan', 'kv', 'debian', 'Plan Type.'},
         }
     }
 task_end();
@@ -62,10 +62,10 @@ task_end();
 
 ----- unit
 ---- download
-task("task_unit_download")
+task('task_unit_download')
     on_run(function ()
         --- import
-        import("slxmake");
+        import('slxmake');
 
 
         --- variable
@@ -84,14 +84,14 @@ task("task_unit_download")
         _lt_local.remote = {
             neovim = slxmake.remote.download(
                 table.join(
-                    _lt_default.download["neovim"],
-                    {dest = path.join(_lt_init.env.work.remote, "neovim")}
+                    _lt_default.download['neovim'],
+                    {dest = path.join(_lt_init.env.work.remote, 'neovim')}
                 )
             ),
             neovide = slxmake.remote.download(
                 table.join(
-                    _lt_default.download["neovide"],
-                    {dest = path.join(_lt_init.env.work.remote, "neovide")}
+                    _lt_default.download['neovide'],
+                    {dest = path.join(_lt_init.env.work.remote, 'neovide')}
                 )
             )
         };
@@ -101,15 +101,15 @@ task("task_unit_download")
             neovim = slxmake.archive.extract(
                 {
                     input = _lt_local.remote.neovim,
-                    output = path.join(_lt_init.env.work.middle, "neovim"),
-                    type = "tar.gz", tar_strip = "1",
+                    output = path.join(_lt_init.env.work.middle, 'neovim'),
+                    type = 'tar.gz', tar_strip = '1',
                 }
             ),
             neovide = slxmake.archive.extract(
                 {
                     input = _lt_local.remote.neovide,
-                    output = path.join(_lt_init.env.work.middle, "neovide"),
-                    type = "tar.gz",
+                    output = path.join(_lt_init.env.work.middle, 'neovide'),
+                    type = 'tar.gz',
                 }
             ),
         };

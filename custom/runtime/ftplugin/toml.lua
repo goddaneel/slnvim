@@ -1,3 +1,3 @@
 --- require
 -- ftplugin
-require("make")
+require('make');

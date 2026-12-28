@@ -1,39 +1,55 @@
 #!/usr/share/slnvim/backend/neovim/bin/nvim -l
 
 
---- variable
--- neovide
-local _ga_exec_neovide = {
-    "/usr/share/slnvim/frontend/neovide/bin/neovide",
-    "--neovim-bin",
-    "/usr/share/slnvim/backend/neovim/bin/nvim",
-}
 
--- neovim
-local _ga_exec_neovim = {
-    "--",
-    "--clean",
-    "-u",
-    "/usr/share/slnvim/custom/config/client/00_neovide.lua",
+---- name
+--- table
+local _ga_path = {};
+local _gt_exec = {};
+
+
+
+---- variable
+--- _ga_path
+-- initdir
+_ga_path.initdir = vim.fs.dirname(
+    debug.getinfo(1, 'S').source:gsub('^@', '')
+);
+
+-- rootdir
+_ga_path.rootdir = vim.uv.fs_realpath(
+    vim.fs.joinpath(_ga_path.initdir, '..', '..')
+);
+
+-- slnvim
+_ga_path.slnvim = vim.fs.joinpath(
+    _ga_path.rootdir, 'usr', 'share', 'slnvim'
+);
+
+
+--- _gt_exec
+-- neovide
+_gt_exec.neovide = {
+    vim.fs.joinpath(_ga_path.slnvim, 'frontend', 'neovide', 'bin', 'neovide'),
+    '--neovim-bin',
+    vim.fs.joinpath(_ga_path.slnvim, 'backend', 'neovim', 'bin', 'nvim'),
 };
 
-
---- join
--- argument
-for _,_ls_v1 in ipairs({...}) do
-    _ga_exec_neovide[#_ga_exec_neovide + 1] = _ls_v1;
-end
-
 -- neovim
-for _,_ls_v1 in ipairs(_ga_exec_neovim) do
-    _ga_exec_neovide[#_ga_exec_neovide + 1] = _ls_v1;
-end
+_gt_exec.neovim = {
+    '--', '--clean', '-u',
+    vim.fs.joinpath(_ga_path.slnvim, 'custom', 'initial', 'slneovide.lua'),
+};
+
+-- argument
+vim.list_extend(_gt_exec.neovide, arg);
+vim.list_extend(_gt_exec.neovide, _gt_exec.neovim);
 
 -- execute
-local _ls_exec_neovide = "";
-_ls_exec_neovide = table.concat(_ga_exec_neovide, [[" "]]);
-_ls_exec_neovide = [["]] .. _ls_exec_neovide .. [["]];
+_gt_exec.execute = [["]] .. table.concat(_gt_exec.neovide, [[" "]]) .. [["]];
 
 
+
+---- execute
 --- execute
-os.execute(_ls_exec_neovide);
+os.execute(_gt_exec.execute);

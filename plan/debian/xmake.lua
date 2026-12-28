@@ -1,11 +1,11 @@
 ------ task
 ----- plan
 ---- debian
-task("task_plan_debian")
+task('task_plan_debian')
     on_run(function ()
         --- import
-        import("core.base.task");
-        import("slxmake");
+        import('core.base.task');
+        import('slxmake');
 
 
         --- variable
@@ -17,31 +17,31 @@ task("task_plan_debian")
 
         -- path
         local _lt_local = {
-            prefix = path.join(_lt_init.env.work.prefix, "debian"),
-            export = path.join(_lt_init.env.work.export, "debian"),
+            prefix = path.join(_lt_init.env.work.prefix, 'debian'),
+            export = path.join(_lt_init.env.work.export, 'debian'),
             debian = {},
 
             remote = {
                 neovim = path.join(
-                    _lt_init.env.work.remote, "neovim",
-                    _lt_default.download["neovim"].base
+                    _lt_init.env.work.remote, 'neovim',
+                    _lt_default.download['neovim'].base
                 ),
                 neovide = path.join(
-                    _lt_init.env.work.remote, "neovide",
-                    _lt_default.download["neovide"].base
+                    _lt_init.env.work.remote, 'neovide',
+                    _lt_default.download['neovide'].base
                 ),
             },
 
             extract = {
-                neovim = path.join(_lt_init.env.work.middle, "neovim"),
-                neovide = path.join(_lt_init.env.work.middle, "neovide"),
+                neovim = path.join(_lt_init.env.work.middle, 'neovim'),
+                neovide = path.join(_lt_init.env.work.middle, 'neovide'),
             },
         };
 
 
         --- remote
         -- download
-        task.run("task_unit_download", {});
+        task.run('task_unit_download', {});
 
 
         --- debian
@@ -49,16 +49,16 @@ task("task_plan_debian")
         _lt_local.debian.package = path.join(
             _lt_local.export, table.concat(
                 {
-                    _lt_default.name, "_",
-                    _lt_default.version, "_",
-                    _lt_default.package.debian.arch, ".deb"
+                    _lt_default.name, '_',
+                    _lt_default.version, '_',
+                    _lt_default.package.debian.arch, '.deb'
                 }
             )
         )
 
         -- control
         _lt_local.debian.control = slxmake.dpkg.control(
-            path.join(_lt_init.env.work.middle, "debian"),
+            path.join(_lt_init.env.work.middle, 'debian'),
             {
                 Package = _lt_default.name,
                 Architecture = _lt_default.package.debian.arch,
@@ -84,90 +84,106 @@ task("task_plan_debian")
         slxmake.tree.tree(
             {
                 {
-                    {dest = _lt_local.export, mod = {"0755"}},
+                    {dest = _lt_local.export, mod = {'0755'}},
                 },
 
                 {
-                    {dest = _lt_local.prefix, mod = {"0755"}},
-                    {dest = "DEBIAN", mod = {"0755"}},
+                    {dest = _lt_local.prefix, mod = {'0755'}},
+                    {dest = 'DEBIAN', mod = {'0755'}},
                     {
                         src = _lt_local.debian.control,
-                        dest = "control", mod = {"0644"},
+                        dest = 'control', mod = {'0644'},
                     },
                 },
 
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr", mod = {"0755"}},
-                    {dest = "bin", mod = {"0755"}},
+                    {dest = 'usr', mod = {'0755'}},
+                    {dest = 'bin', mod = {'0755'}},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
-                            "custom", "execute", "nvimsu.bash"
+                            'custom', 'execute', 'slnvim.lua'
                         ),
-                        dest = "nvimsu", mod = {"0755"},
+                        dest = 'slnvim', mod = {'0755'},
                     },
                 },
 
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"}, {dest = "bin"},
+                    {dest = 'usr'}, {dest = 'bin'},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
-                            "custom", "execute", "slnvim.lua"
+                            'custom', 'execute', 'slneovide.lua'
                         ),
-                        dest = "slnvim", mod = {"0755"},
+                        dest = 'slneovide', mod = {'0755'},
                     },
                 },
 
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"}, {dest = "bin"},
+                    {dest = 'usr'}, {dest = 'bin'},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
-                            "custom", "execute", "slneovide.lua"
+                            'custom', 'execute', 'nvimsu.bash'
                         ),
-                        dest = "slneovide", mod = {"0755"},
+                        dest = 'nvimsu', mod = {'0755'},
                     },
                 },
 
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"},
-                    {dest = "share", mod = {"0755"}},
-                    {dest = "slnvim", mod = {"0755"}},
-                    {dest = "custom", mod = {"0755"}},
+                    {dest = 'usr'},
+                    {dest = 'share', mod = {'0755'}},
+                    {dest = 'slnvim', mod = {'0755'}},
+                    {dest = 'custom', mod = {'0755'}},
                     {
-                        src = path.join(_lt_init.env.source_dir, "custom", "config"),
-                        mod = {"0755"},
+                        src = path.join(
+                            _lt_init.env.source_dir,
+                            'custom', 'runtime'
+                        ),
+                        mod = {'0755'},
                     },
                 },
 
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"}, {dest = "share"}, {dest = "slnvim"},
-                    {dest = "backend", mod = "0755"},
+                    {dest = 'usr'}, {dest = 'share'},
+                    {dest = 'slnvim'}, {dest = 'custom'},
+                    {
+                        src = path.join(
+                            _lt_init.env.source_dir,
+                            'custom', 'initial'
+                        ),
+                        mod = {'0755'},
+                    },
+                },
+
+                {
+                    {dest = _lt_local.prefix},
+                    {dest = 'usr'}, {dest = 'share'}, {dest = 'slnvim'},
+                    {dest = 'backend', mod = '0755'},
                     {
                         src = _lt_local.extract.neovim,
-                        mod = {"0755"},
+                        mod = {'0755'},
                     },
                 },
 
                 {
                     {dest = _lt_local.prefix},
-                    {dest = "usr"}, {dest = "share"}, {dest = "slnvim"},
-                    {dest = "frontend", mod = "0755"},
-                    {dest = "neovide", mod = "0755"},
+                    {dest = 'usr'}, {dest = 'share'}, {dest = 'slnvim'},
+                    {dest = 'frontend', mod = '0755'},
+                    {dest = 'neovide', mod = '0755'},
                     {
                         src = _lt_local.extract.neovide,
-                        dest = "bin", mod = {"0755"},
+                        dest = 'bin', mod = {'0755'},
                     },
                 },
 
                 {
-                    {dest = _lt_local.prefix, mod = {"-R", "go-w"}},
+                    {dest = _lt_local.prefix, mod = {'-R', 'go-w'}},
                 },
             }
         );
