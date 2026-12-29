@@ -2,7 +2,7 @@
 ---- mode
 vim.keymap.set(
     'n',
-    '<Leader>dg',
+    '<Slash>dg',
     function ()
         vim.o.digraph = not vim.o.digraph;
         vim.print('digraph=' .. vim.o.digraph);
@@ -14,7 +14,7 @@ vim.keymap.set(
 ---- style
 vim.keymap.set(
     'n',
-    '<Leader>l<Leader>',
+    '<Slash>l<Slash>',
     function ()
         vim.o.list = not vim.o.list;
         vim.print('list=' .. vim.o.list);
@@ -24,7 +24,7 @@ vim.keymap.set(
 
 vim.keymap.set(
     'n',
-    '<Leader>w<Leader>',
+    '<Slash>w<Slash>',
     function ()
         vim.o.wrap = not vim.o.wrap;
         vim.print('wrap=' .. vim.o.wrap);

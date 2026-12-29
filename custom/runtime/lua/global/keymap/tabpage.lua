@@ -2,7 +2,7 @@
 ---- tab new
 vim.keymap.set(
     'n',
-    '<Space><Space><Space>',
+    '<Tab><Tab>',
     function()
         vim.cmd.tcd(vim.fn.getcwd());
         vim.cmd.tabnew();
@@ -12,7 +12,7 @@ vim.keymap.set(
 
 vim.keymap.set(
     'n',
-    '<Space><Space>d',
+    '<Tab>d',
     function()
         vim.cmd.tcd(vim.fn.getcwd());
         vim.cmd.tabnew();
@@ -23,7 +23,7 @@ vim.keymap.set(
 
 vim.keymap.set(
     'n',
-    '<Space><Space>t',
+    '<Tab>t',
     function()
         vim.cmd.tcd(vim.fn.getcwd());
         vim.cmd.tabnew();

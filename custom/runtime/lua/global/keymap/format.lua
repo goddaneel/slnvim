@@ -3,20 +3,20 @@
 vim.keymap.set(
     'n',
     {
-        ',gi',
         ',gg',
+        ',gi',
     },
     'gg=G'
 );
 
 
 
----- tab space
+---- tab-space
 vim.keymap.set(
     'n',
     {
-        ',ts',
         ',rt',
+        ',ts',
     },
     function ()
         vim.cmd.retab();
@@ -76,7 +76,7 @@ vim.keymap.set(
 vim.keymap.set(
     'n',
     ',sh',
-    'i'.. '<CR>' .. '<Esc>'
+    'i' .. '<CR>' .. '<Esc>'
 );
 
 

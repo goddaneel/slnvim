@@ -6,7 +6,7 @@ vim.keymap.set(
         '<Esc>',
         '<A-n>',
     },
-    '<C-\\>' .. '<C-n>'
+    '<C-Bsalsh>' .. '<C-n>'
 );
 
 

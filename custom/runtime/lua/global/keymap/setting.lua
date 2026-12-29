@@ -2,7 +2,7 @@
 ---- mode
 vim.keymap.set(
     "n",
-    '<LEADER>m',
+    '<Bslash>m',
     function ()
         if vim.o.mouse == '' then
             vim.o.mouse = 'a';
@@ -19,7 +19,7 @@ vim.keymap.set(
 ---- edit clipboard
 vim.keymap.set(
     "n",
-    '<LEADER>cb',
+    '<Bslash>cb',
     function ()
         if vim.o.clipboard == '' then
             vim.o.clipboard = 'unnamedplus';

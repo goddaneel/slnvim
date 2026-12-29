@@ -2,7 +2,7 @@
 ---- window current
 vim.keymap.set(
     'n',
-    '<Space>cd',
+    '<Space>d<Space>',
     function ()
         vim.cmd.edit(vim.fn.getcwd());
     end
@@ -11,30 +11,8 @@ vim.keymap.set(
 
 vim.keymap.set(
     'n',
-    '<Space>ct',
+    '<Space>t<Space>',
     function ()
-        vim.cmd.terminal();
-    end
-);
-
-
-
----- window horizontal 
-vim.keymap.set(
-    'n',
-    '<Space>sd',
-    function ()
-        vim.cmd.split();
-        vim.cmd.edit(vim.fn.getcwd());
-    end
-);
-
-
-vim.keymap.set(
-    'n',
-    '<Space>st',
-    function ()
-        vim.cmd.split();
         vim.cmd.terminal();
     end
 );
@@ -44,7 +22,7 @@ vim.keymap.set(
 ---- window vertical
 vim.keymap.set(
     'n',
-    '<Space>vd',
+    '<Space><Space>d',
     function ()
         vim.cmd.vsplit();
         vim.cmd.edit(vim.fn.getcwd());
@@ -54,9 +32,31 @@ vim.keymap.set(
 
 vim.keymap.set(
     'n',
-    '<Space>vt',
+    '<Space><Space>t',
     function ()
         vim.cmd.vsplit();
+        vim.cmd.terminal();
+    end
+);
+
+
+
+---- window horizontal 
+vim.keymap.set(
+    'n',
+    '<Space>dd',
+    function ()
+        vim.cmd.split();
+        vim.cmd.edit(vim.fn.getcwd());
+    end
+);
+
+
+vim.keymap.set(
+    'n',
+    '<Space>tt',
+    function ()
+        vim.cmd.split();
         vim.cmd.terminal();
     end
 );
