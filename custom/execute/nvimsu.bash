@@ -11,8 +11,7 @@ declare -ga _ga_exec_nvimsu=(
     '/usr/bin/sudo'
     '/usr/bin/nvim'
     --clean
-    -u "/usr/share/slnvim/custom/initial/nvimsu.lua"
-    -c "set clipboard="
+    -u "/usr/share/slnvim/main/initial/nvimsu.lua"
     "${@}"
 )
 

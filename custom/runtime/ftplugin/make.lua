@@ -1,22 +1,24 @@
---- vim.keymap
--- format
+---- vim.keymap
+--- format
 vim.keymap.set(
     {
         'n',
         'v',
     },
     ',,hh',
-    ':s/^/#/g<CR><ESC>'
+    '<Cmd>s/^/#/g' .. '<CR>' .. '<Esc>'
 );
+
 
 vim.keymap.set(
     'n',
     ',,j',
-    'o#<TAB><TAB>#<ESC>'
+    'o' .. '#<TAB><TAB>#' .. '<Esc>'
 );
+
 
 vim.keymap.set(
     'n',
     ',,k',
-    'O#<TAB><TAB>#<ESC>'
+    'O' .. '#<TAB><TAB>#' .. '<Esc>'
 );

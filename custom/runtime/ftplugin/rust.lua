@@ -1,3 +1,3 @@
---- require
--- ftplugin
-require("go")
+---- require
+--- ftplugin
+require("go");

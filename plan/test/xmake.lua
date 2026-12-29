@@ -83,10 +83,24 @@ task('task_plan_test')
 
                 {
                     {dest = _lt_local.prefix},
+                    {dest = 'usr'}, {dest = 'bin'},
+                    {
+                        src = path.join(
+                            _lt_init.env.source_dir,
+                            "plan", "test",
+                            'execute',
+                            'sltest.bash'
+                        ),
+                        dest = 'sltest', mod = {'0755'},
+                    },
+                },
+
+                {
+                    {dest = _lt_local.prefix},
                     {dest = 'usr'},
                     {dest = 'share', mod = {'0755'}},
                     {dest = 'slnvim', mod = {'0755'}},
-                    {dest = 'custom', mod = {'0755'}},
+                    {dest = 'main', mod = {'0755'}},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
@@ -99,7 +113,7 @@ task('task_plan_test')
                 {
                     {dest = _lt_local.prefix},
                     {dest = 'usr'}, {dest = 'share'},
-                    {dest = 'slnvim'}, {dest = 'custom'},
+                    {dest = 'slnvim'}, {dest = 'main'},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
@@ -112,7 +126,7 @@ task('task_plan_test')
                 {
                     {dest = _lt_local.prefix},
                     {dest = 'usr'}, {dest = 'share'}, {dest = 'slnvim'},
-                    {dest = 'backend', mod = '0755'},
+                    {dest = 'depend', mod = '0755'},
                     {
                         src = _lt_local.extract.neovim,
                         mod = {'0755'},
@@ -122,7 +136,7 @@ task('task_plan_test')
                 {
                     {dest = _lt_local.prefix},
                     {dest = 'usr'}, {dest = 'share'}, {dest = 'slnvim'},
-                    {dest = 'frontend', mod = '0755'},
+                    {dest = 'extra', mod = '0755'},
                     {dest = 'neovide', mod = '0755'},
                     {
                         src = _lt_local.extract.neovide,
@@ -146,11 +160,11 @@ task('task_plan_test')
             path.join(_lt_local.prefix, 'usr', 'bin'),
             path.join(
                 _lt_local.prefix,
-                'usr', 'share', 'slnvim', 'backend', 'neovim', 'bin'
+                'usr', 'share', 'slnvim', 'depend', 'neovim', 'bin'
             ),
             path.join(
                 _lt_local.prefix,
-                'usr', 'share', 'slnvim', 'frontend', 'neovide', 'bin'
+                'usr', 'share', 'slnvim', 'extra', 'neovide', 'bin'
             ),
             os.getenv('PATH'),
         };

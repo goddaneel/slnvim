@@ -64,7 +64,6 @@ task('task_plan_debian')
                 Architecture = _lt_default.package.debian.arch,
                 Description = _lt_default.title,
                 Maintainer = _lt_default.author,
-                Depends = _lt_default.package.debian.depends,
                 Version = _lt_default.version
             }
         );
@@ -138,7 +137,7 @@ task('task_plan_debian')
                     {dest = 'usr'},
                     {dest = 'share', mod = {'0755'}},
                     {dest = 'slnvim', mod = {'0755'}},
-                    {dest = 'custom', mod = {'0755'}},
+                    {dest = 'main', mod = {'0755'}},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
@@ -151,7 +150,7 @@ task('task_plan_debian')
                 {
                     {dest = _lt_local.prefix},
                     {dest = 'usr'}, {dest = 'share'},
-                    {dest = 'slnvim'}, {dest = 'custom'},
+                    {dest = 'slnvim'}, {dest = 'main'},
                     {
                         src = path.join(
                             _lt_init.env.source_dir,
@@ -164,7 +163,7 @@ task('task_plan_debian')
                 {
                     {dest = _lt_local.prefix},
                     {dest = 'usr'}, {dest = 'share'}, {dest = 'slnvim'},
-                    {dest = 'backend', mod = '0755'},
+                    {dest = 'depend', mod = '0755'},
                     {
                         src = _lt_local.extract.neovim,
                         mod = {'0755'},
@@ -174,7 +173,7 @@ task('task_plan_debian')
                 {
                     {dest = _lt_local.prefix},
                     {dest = 'usr'}, {dest = 'share'}, {dest = 'slnvim'},
-                    {dest = 'frontend', mod = '0755'},
+                    {dest = 'extra', mod = '0755'},
                     {dest = 'neovide', mod = '0755'},
                     {
                         src = _lt_local.extract.neovide,

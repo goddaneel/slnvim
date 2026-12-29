@@ -1,21 +1,25 @@
----- vim.keymap
---- mode
+----- vim.keymap
+---- mode
 vim.keymap.set(
     'n',
-    ',d',
-    ':digraphs<CR><ESC>'
+    ',dg',
+    function ()
+        vim.cmd.digraphs();
+    end
 );
 
 
---- edit clipboard
+
+---- edit clipboard
 vim.keymap.set(
     {
         'n',
         'v',
     },
     ',yy',
-    '\'+yy<ESC>'
+    [["+yy]]
 );
+
 
 vim.keymap.set(
     {
@@ -23,8 +27,11 @@ vim.keymap.set(
         'v',
     },
     ',p',
-    '\'+p<ESC>'
+    function ()
+        vim.api.nvim_paste(vim.fn.getreg('+'), true, -1);
+    end
 );
+
 
 vim.keymap.set(
     {
@@ -32,27 +39,16 @@ vim.keymap.set(
         'v',
     },
     ',P',
-    '\'+P<ESC>'
+    [["+P]]
 );
 
 
---- normal clipboard
-vim.keymap.set(
-    {
-        'c',
-        'i',
-        't',
-    },
-    '<C-S-v>',
-    function ()
-        vim.api.nvim_paste(vim.fn.getreg('+'), true, -1);
-    end
-);
 
-
---- search
+---- search
 vim.keymap.set(
     'n',
     ',nh',
-    ':nohlsearch<CR><ESC>'
+    function ()
+        vim.cmd.nohlsearch();
+    end
 );

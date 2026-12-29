@@ -1,10 +1,10 @@
---- vim.keymap
--- format
+---- vim.keymap
+--- format
 vim.keymap.set(
     {
         'n',
         'v',
     },
     ',,ll',
-    ':s/$/<SPACE><SPACE>/g<CR><ESC>'
+    '<Cmd>s/$/<SPACE><SPACE>/g' .. '<CR>' .. '<Esc>'
 );

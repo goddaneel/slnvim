@@ -1,21 +1,22 @@
---- vim.o
--- edit
+---- vim.o
+--- edit
 vim.o.tabstop = 4;
 vim.o.softtabstop = 4;
 vim.o.shiftwidth = 4;
 
 
 
---- vim.keymap
--- format
+---- vim.keymap
+--- format
 vim.keymap.set(
     {
         'n',
         'v',
     },
     ',,ll',
-    ':s/$/;/g<CR><ESC>'
+    '<Cmd>s/$/;/g' .. '<CR>' .. '<Esc>'
 )
+
 
 vim.keymap.set(
     {
@@ -23,5 +24,5 @@ vim.keymap.set(
         'v',
     },
     ',,l,',
-    ':s/$/,/g<CR><ESC>'
+    '<Cmd>s/$/,/g' .. '<CR>' .. '<Esc>'
 )

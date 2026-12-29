@@ -10,7 +10,6 @@
     "package": {
         "debian": {
             "arch": "amd64",
-            "depends": "luajit (>= 2.1.0)",
             "hash_type" : "sha256"
         }
     },

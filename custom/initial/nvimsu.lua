@@ -1,33 +1,33 @@
----- name
---- table
+----- name
+---- table
 local _ga_path = {};
 
 
 
----- variable
---- _ga_path
--- initdir
+----- variable
+---- _ga_path
+--- initdir
 _ga_path.initdir = vim.fs.dirname(
     debug.getinfo(1, 'S').source:gsub('^@', '')
 );
 
--- rootdir
+--- rootdir
 _ga_path.rootdir = vim.uv.fs_realpath(
     vim.fs.joinpath(_ga_path.initdir, '..', '..', '..', '..', '..')
 );
 
--- slnvim
+--- slnvim
 _ga_path.slnvim = vim.fs.joinpath(
     _ga_path.rootdir, 'usr', 'share', 'slnvim'
 );
 
--- runtime
+--- runtime
 _ga_path.runtime = vim.fs.joinpath(
-    _ga_path.slnvim, 'custom', 'runtime'
+    _ga_path.slnvim, 'main', 'runtime'
 );
 
 
---- vim.o.runtimepat
+---- vim.o.runtimepat
 vim.o.runtimepath = table.concat(
     {
         _ga_path.runtime, vim.o.runtimepath
@@ -37,6 +37,13 @@ vim.o.runtimepath = table.concat(
 
 
 
----- require
---- global
+----- require
+---- global
 require('global');
+
+
+
+
+----- vim.o
+---- edit clipboard
+vim.o.clipboard = nil;

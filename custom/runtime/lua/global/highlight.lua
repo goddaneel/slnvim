@@ -1,5 +1,5 @@
----- vim.api.nvim_set_hl
---- WinBar
+----- vim.api.nvim_set_hl
+---- WinBar
 vim.api.nvim_set_hl(
     0,
     'WinBar',
@@ -9,7 +9,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- StatusLine
+
+---- StatusLine
 vim.api.nvim_set_hl(
     0,
     'StatusLine',
@@ -19,7 +20,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- StatusLineNC
+
+---- StatusLineNC
 vim.api.nvim_set_hl(
     0,
     'StatusLineNC',
@@ -29,7 +31,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- MsgArea
+
+---- MsgArea
 vim.api.nvim_set_hl(
     0,
     'MsgArea',
@@ -39,7 +42,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- LineNr
+
+---- LineNr
 vim.api.nvim_set_hl(
     0,
     'LineNr',
@@ -49,7 +53,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- CurosrLine
+
+---- CurosrLine
 vim.api.nvim_set_hl(
     0,
     'CursorLine',
@@ -59,7 +64,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- NonText
+
+---- NonText
 vim.api.nvim_set_hl(
     0,
     'NonText',
@@ -69,7 +75,8 @@ vim.api.nvim_set_hl(
 );
 
 
---- Comment
+
+---- Comment
 vim.api.nvim_set_hl(
     0,
     'Comment',
