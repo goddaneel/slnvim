@@ -3,7 +3,7 @@ set_project('slnvim');
 
 set_policy('network.mode', 'private');
 
-add_moduledirs(path.join(os.projectdir(), 'xmake', 'modules'));
+add_moduledirs(path.join(os.programdir(), '..', 'slxmake', 'main', 'modules'));
 
 
 
