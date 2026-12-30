@@ -1,62 +1,74 @@
 ----- vim.keymap
----- window current
+---- window resize width
 vim.keymap.set(
     'n',
-    '<Space>d<Space>',
-    function ()
-        vim.cmd.edit(vim.fn.getcwd());
-    end
+    {
+        '<A-<>',
+        '<A-S-h>',
+    },
+    '<C-w>' .. '<'
 );
 
 
 vim.keymap.set(
     'n',
-    '<Space>t<Space>',
-    function ()
-        vim.cmd.terminal();
-    end
-);
-
-
-
----- window vertical
-vim.keymap.set(
-    'n',
-    '<Space><Space>d',
-    function ()
-        vim.cmd.vsplit();
-        vim.cmd.edit(vim.fn.getcwd());
-    end
+    {
+        '<A->>',
+        '<A-S-l>',
+    },
+    '<C-w>' .. '>'
 );
 
 
 vim.keymap.set(
     'n',
-    '<Space><Space>t',
-    function ()
-        vim.cmd.vsplit();
-        vim.cmd.terminal();
-    end
+    {
+        '<A-|>',
+        '<A-S-s>',
+    },
+    '<C-w>' .. '|'
 );
 
 
 
----- window horizontal 
+---- window resize height
 vim.keymap.set(
     'n',
-    '<Space>dd',
-    function ()
-        vim.cmd.split();
-        vim.cmd.edit(vim.fn.getcwd());
-    end
+    {
+        '<A-+>',
+        '<A-S-j>',
+    },
+    '<C-w>' .. '+'
 );
 
 
 vim.keymap.set(
     'n',
-    '<Space>tt',
-    function ()
-        vim.cmd.split();
-        vim.cmd.terminal();
-    end
+    {
+        '<A-->',
+        '<A-S-k>',
+    },
+    '<C-w>' .. '-'
+);
+
+
+vim.keymap.set(
+    'n',
+    {
+        '<A-_>',
+        '<A-S-v>',
+    },
+    '<C-w>' .. '_'
+);
+
+
+
+---- window resize reset
+vim.keymap.set(
+    'n',
+    {
+        '<A-=>',
+        '<A-S-r>',
+    },
+    '<C-w>' .. '='
 );

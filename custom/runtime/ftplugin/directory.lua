@@ -1,5 +1,16 @@
 ----- vim.keymap
----- dir tab
+---- dir open
+vim.keymap.set(
+    'n',
+    {
+        '<CR>',
+        'e',
+    },
+    '<Plug>(nvim-dir-open)',
+    { buf = 0 }
+);
+
+
 vim.keymap.set(
     'n',
     't',
